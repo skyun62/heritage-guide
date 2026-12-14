@@ -44,7 +44,7 @@ const GENERAL_RULES: Rule[] = [
     '內文 #1b1c1a、次要文字 #59605f 於米白底 #fbf9f5 對比皆高於 4.5:1；白字配深綠 #172820 約 15:1。琥珀色 #d97706 只用於圖形與大字，搭配文字時改用 #8a4b00。',
     'Body text and secondary text exceed 4.5:1 on the cream background; white on forest green is about 15:1. Amber is used for graphics; amber text uses the darker #8a4b00.'),
   r('1.1.1', '圖片替代文字', 'Image alternatives',
-    '景點照片皆有四語替代文字並標示「示意照片」；裝飾性圖片與圖示使用空 alt 或 aria-hidden。',
+    '景點照片皆有四語替代文字，並標示攝影者與授權；裝飾性圖片與圖示使用空 alt 或 aria-hidden。',
     'Site photos have alt text in four languages; decorative images and icons are hidden from assistive technology.'),
   r('1.3.1 / 2.4.6', '標題與資訊層級', 'Headings and structure',
     '每頁一個 h1，依序使用 h2、h3；使用 header、nav、main、footer 地標與麵包屑。',
