@@ -411,7 +411,7 @@ main:focus { outline: none; }
 .a-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
 .a-body:focus { outline: none; }
 .a-body h3 { margin-top: 16px; }
-.tabbar { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--line); background: #fff; padding: 4px 4px 14px; }
+.tabbar { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); background: #fff; padding: 4px 4px 14px; }
 .tab { display: grid; justify-items: center; gap: 2px; padding: 6px 2px; min-height: 52px; font-size: 11px; font-weight: 600; color: var(--muted); text-decoration: none; border-radius: 12px; }
 .tab:hover { color: var(--forest-900); background: var(--sand-2); }
 .tab[aria-current=page] { color: var(--forest-900); background: var(--sage); }
@@ -649,3 +649,7 @@ kbd { font: 600 12px ui-monospace, monospace; background: var(--sand); border: 1
 .pager .btn > span + svg { margin-left: -2px; }
 h2.results:focus { outline: none; }
 h2.results:focus-visible { box-shadow: var(--focus); border-radius: 6px; }
+
+/* App 頂部掃描鈕 */
+.a-header a.icon-btn { text-decoration: none; }
+.a-header a.icon-btn[aria-current=page] { background: var(--forest-900); color: #fff; border-color: var(--forest-900); }

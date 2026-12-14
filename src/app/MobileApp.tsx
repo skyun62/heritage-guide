@@ -195,7 +195,6 @@ const TABS: { page: string; icon: IconName; k: StrKey }[] = [
   { page: 'explore', icon: 'search', k: 'search' },
   { page: 'trip', icon: 'route', k: 'nav.trip' },
   { page: 'favorites', icon: 'heart', k: 'nav.favShort' },
-  { page: 'scan', icon: 'scan', k: 'nav.scan' },
   { page: 'settings', icon: 'settings', k: 'nav.settings' },
 ];
 
@@ -242,6 +241,7 @@ function AppFrame({ page, param }: { page: string; param?: string }) {
     case 'scan':
       body = <AppScan />;
       title = t('imp.title');
+      back = 'app-trip';
       break;
     case 'settings':
       body = <AppSettings />;
@@ -266,6 +266,9 @@ function AppFrame({ page, param }: { page: string; param?: string }) {
           </span>
         )}
         <h1 className="a-title">{title || t('brand')}</h1>
+        <a href="#app-scan" className="icon-btn" aria-label={t('imp.title')} title={t('imp.title')} aria-current={page === 'scan' ? 'page' : undefined}>
+          <Icon name="scan" />
+        </a>
         <LangSwitcher compact />
       </header>
       <NotificationBanner />
@@ -871,22 +874,11 @@ function AppScan() {
 
 // ======================= 設定 =======================
 function AppSettings() {
-  const { t, lang, setLang } = useI18n();
+  const { t, lang } = useI18n();
   const f = useField();
   const permLabel = (s: string) => t(`perm.${s}` as StrKey);
   return (
     <div className="pad settings">
-      <section className="card pad">
-        <h2 className="h3">{t('lang')}</h2>
-        <div className="radio-col" role="radiogroup" aria-label={t('lang')}>
-          {LANGS.map((l) => (
-            <label key={l} className="check">
-              <input type="radio" name="app-lang" checked={lang === l} onChange={() => setLang(l)} />
-              <span lang={l}>{LANG_NAMES[l]}</span>
-            </label>
-          ))}
-        </div>
-      </section>
       <section className="card pad">
         <h2 className="h3">{t('app.proximity')}</h2>
         <label className="switch">
