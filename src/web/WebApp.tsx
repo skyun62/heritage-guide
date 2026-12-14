@@ -634,10 +634,38 @@ function SiteDetail({ id }: { id: string }) {
 }
 
 // ======================= 主題遊程 =======================
+// 每頁筆數：目前只有 4 條展示遊程，設為 2 以呈現分頁效果；正式資料可改為 6 或 9。
+const TOURS_PER_PAGE = 2;
+const THEMES = ['monuments', 'old-street', 'architecture', 'memory'] as const;
+type Theme = (typeof THEMES)[number];
+// 篩選與頁碼保存在模組層，從遊程詳細頁返回或切換語言時不會遺失
+const toursState = { themes: [] as Theme[], page: 1 };
+
 function ToursPage() {
   const { t } = useI18n();
-  const [theme, setTheme] = useState<string>('all');
-  const list = TOURS.filter((x) => theme === 'all' || x.theme === theme);
+  const [themes, setThemes] = useState<Theme[]>(toursState.themes);
+  const [page, setPage] = useState(toursState.page);
+  const listRef = useRef<HTMLHeadingElement>(null);
+  const list = TOURS.filter((x) => themes.length === 0 || themes.includes(x.theme as Theme));
+  const totalPages = Math.max(1, Math.ceil(list.length / TOURS_PER_PAGE));
+  const cur = Math.min(page, totalPages);
+  const from = (cur - 1) * TOURS_PER_PAGE;
+  const shown = list.slice(from, from + TOURS_PER_PAGE);
+  useEffect(() => {
+    Object.assign(toursState, { themes, page: cur });
+  }, [themes, cur]);
+  const toggle = (th: Theme) => {
+    setThemes((v) => (v.includes(th) ? v.filter((x) => x !== th) : [...v, th]));
+    setPage(1);
+  };
+  const goPage = (n: number) => {
+    setPage(n);
+    // 換頁後把焦點移到結果標題，鍵盤與螢幕報讀使用者能從新內容開始
+    requestAnimationFrame(() => {
+      listRef.current?.focus();
+      listRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+  };
   return (
     <>
       <div className="band band-sage">
@@ -647,24 +675,73 @@ function ToursPage() {
           </nav>
           <h1>{t('tours.title')}</h1>
           <p className="lead">{t('tours.text')}</p>
-          <div className="chips" role="group" aria-label={t('tours.title')}>
-            <Chip active={theme === 'all'} onClick={() => setTheme('all')}>
+          <div className="chips" role="group" aria-label={`${t('tours.title')}（${t('tours.filterHint')}）`}>
+            <Chip
+              active={themes.length === 0}
+              onClick={() => {
+                setThemes([]);
+                setPage(1);
+              }}
+            >
               {t('all')}
             </Chip>
-            {(['monuments', 'old-street', 'architecture', 'memory'] as const).map((th) => (
-              <Chip key={th} active={theme === th} onClick={() => setTheme(th)}>
-                {t(`theme.${th}`)}
+            {THEMES.map((th) => (
+              <Chip key={th} active={themes.includes(th)} onClick={() => toggle(th)}>
+                #{t(`theme.${th}`)}
               </Chip>
             ))}
           </div>
+          <p className="muted small">{t('tours.filterHint')}</p>
         </div>
       </div>
       <div className="wrap section">
-        <div className="grid-2">
-          {list.map((tour) => (
-            <TourCard key={tour.id} id={tour.id} level={2} />
-          ))}
+        <div className="section-row">
+          <h2 ref={listRef} tabIndex={-1} className="h3 results" aria-live="polite">
+            {t('tours.count', { n: list.length })}
+            {list.length > 0 && <span className="muted small"> ・ {t('page.status', { p: cur, total: totalPages, from: from + 1, to: from + shown.length })}</span>}
+          </h2>
+          {themes.length > 0 && (
+            <button
+              type="button"
+              className="link-btn"
+              onClick={() => {
+                setThemes([]);
+                setPage(1);
+              }}
+            >
+              {t('tours.clear')}
+            </button>
+          )}
         </div>
+        {shown.length === 0 ? (
+          <Empty icon="route" title={t('tours.none')} />
+        ) : (
+          <div className="grid-2">
+            {shown.map((tour) => (
+              <TourCard key={tour.id} id={tour.id} level={3} />
+            ))}
+          </div>
+        )}
+        {totalPages > 1 && (
+          <nav className="pager" aria-label={t('page.nav')}>
+            <Button variant="secondary" size="sm" icon="left" disabled={cur === 1} onClick={() => goPage(cur - 1)}>
+              {t('page.prev')}
+            </Button>
+            <ol>
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+                <li key={n}>
+                  <button type="button" className="pager-n" aria-current={n === cur ? 'page' : undefined} aria-label={t('page.n', { n })} onClick={() => goPage(n)}>
+                    {n}
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <Button variant="secondary" size="sm" disabled={cur === totalPages} onClick={() => goPage(cur + 1)}>
+              {t('page.next')}
+              <Icon name="right" size={16} />
+            </Button>
+          </nav>
+        )}
       </div>
     </>
   );

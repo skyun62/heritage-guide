@@ -632,3 +632,20 @@ kbd { font: 600 12px ui-monospace, monospace; background: var(--sand); border: 1
 .credits th, .credits td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .credits thead th { background: var(--sand); color: var(--forest-900); }
 .credits td a { word-break: break-all; }
+
+/* ---------- 卡片圖片統一尺寸 ----------
+   aspect-ratio 容器在 min-height:auto 時會被圖片原始高度撐開，導致不同比例的照片卡片高低不一。
+   改為圖片絕對定位填滿容器，尺寸只由容器比例決定。 */
+.hcard-media, .tcard-media, .a-cover { overflow: hidden; }
+.hcard-media img, .tcard-media img, .a-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hcard-compact .hcard-media { min-height: 112px; }
+
+/* ---------- 分頁 ---------- */
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 28px; }
+.pager ol { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.pager-n { min-width: 44px; min-height: 44px; border-radius: var(--r-pill); border: 1px solid var(--line-2); background: var(--surface); color: var(--forest-900); font: inherit; font-weight: 700; cursor: pointer; }
+.pager-n:hover { background: var(--sand-2); }
+.pager-n[aria-current=page] { background: var(--forest-900); border-color: var(--forest-900); color: #fff; }
+.pager .btn > span + svg { margin-left: -2px; }
+h2.results:focus { outline: none; }
+h2.results:focus-visible { box-shadow: var(--focus); border-radius: 6px; }
