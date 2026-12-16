@@ -56,7 +56,7 @@ function AppGuide() {
   const { t } = useI18n();
   return (
     <aside className="app-guide">
-      <p className="wordmark-en">heritage-guide</p>
+      <p className="wordmark-en">Heritage-Guide</p>
       <h1>{t('shell.app')}</h1>
       <ol className="guide-steps">
         <li>

@@ -656,7 +656,7 @@ h2.results:focus-visible { box-shadow: var(--focus); border-radius: 6px; }
 
 /* 頁尾無障礙標章（展示用） */
 .a11y-badge { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px 0 0; }
-.a11y-badge img { width: 146px; height: auto; background: #fff; padding: 6px; border-radius: 8px; }
+.a11y-badge img { width: 160px; height: auto; border-radius: 8px; }
 .a11y-badge figcaption { color: #e4e2de; font-size: 13px; }
 /* 浮動的下載橫幅出現時，頁尾預留空間，避免蓋住標章說明 */
 .web:has(.app-banner) .w-footer { padding-bottom: 120px; }

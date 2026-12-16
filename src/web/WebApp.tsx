@@ -121,7 +121,7 @@ function WebHeader({ page }: { page: string }) {
     <header className="w-header">
       <div className="w-header-in">
         <a href="#web-home" className="wordmark">
-          <span className="wordmark-en">heritage-guide</span>
+          <span className="wordmark-en">Heritage-Guide</span>
           <span className="wordmark-zh">{t('brand')}</span>
         </a>
         <button type="button" className="icon-btn w-menu" aria-expanded={open} aria-controls="w-nav" aria-label="Menu" onClick={() => setOpen((v) => !v)}>
@@ -169,7 +169,7 @@ function WebFooter() {
     <footer className="w-footer">
       <div className="wrap w-footer-in">
         <div>
-          <p className="wordmark-en light">heritage-guide</p>
+          <p className="wordmark-en light">Heritage-Guide</p>
           <p>{t('foot.copy')}</p>
         </div>
         <nav aria-label="Footer">
@@ -203,7 +203,7 @@ function WebFooter() {
           <Icon name="info" size={14} /> {t('mockNote')}
         </p>
         <figure className="a11y-badge">
-          <img src="badge/a11y-aa-demo.png" width={438} height={227} alt={t('foot.badgeAlt')} loading="lazy" />
+          <img src="badge/a11y-demo.png" width={431} height={132} alt={t('foot.badgeAlt')} loading="lazy" />
           <figcaption>{t('foot.badgeNote')}</figcaption>
         </figure>
       </div>

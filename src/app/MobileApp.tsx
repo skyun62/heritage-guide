@@ -295,7 +295,7 @@ function NotificationBanner() {
   return (
     <div className="push" role="alert">
       <div className="push-head">
-        <span className="push-app">heritage-guide</span>
+        <span className="push-app">Heritage-Guide</span>
         <span className="muted small">now</span>
       </div>
       <p className="push-title">
