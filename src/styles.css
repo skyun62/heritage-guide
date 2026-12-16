@@ -661,3 +661,14 @@ h2.results:focus-visible { box-shadow: var(--focus); border-radius: 6px; }
 /* 浮動的下載橫幅出現時，頁尾預留空間，避免蓋住標章說明 */
 .web:has(.app-banner) .w-footer { padding-bottom: 120px; }
 .lang-label { display: inline-flex; align-items: center; }
+
+/* ---------- 首頁 App 操作示範 ---------- */
+@media (min-width: 801px) { .split-app { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); } }
+.app-promo.has-demo { grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; }
+.app-promo-text { display: grid; gap: 8px; justify-items: start; }
+.app-demo { display: grid; justify-items: center; gap: 10px; }
+.app-demo-phone { width: 216px; border: 7px solid #0a120e; outline: 1px solid rgba(255,255,255,.28); border-radius: 32px; overflow: hidden; background: var(--bg); }
+.app-demo-phone img { display: block; width: 100%; height: auto; }
+.app-demo-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.app-demo-btn:hover { background: rgba(255,255,255,.12); }
+@media (max-width: 560px), (min-width: 801px) and (max-width: 960px) { .app-promo.has-demo { grid-template-columns: minmax(0, 1fr); } .app-demo { justify-self: center; } }

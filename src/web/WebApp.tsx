@@ -263,27 +263,46 @@ function Home() {
         <NewsList />
       </section>
 
-      <section className="wrap section split" aria-labelledby="what-title">
+      <section className="wrap section split split-app" aria-labelledby="what-title">
         <div>
           <h2 id="what-title">{t('home.whatTitle')}</h2>
           <p className="lead">{t('home.whatText')}</p>
         </div>
-        <div className="app-promo" id="app-promo">
-          <Icon name="headphones" size={28} />
-          <h3>{t('home.appTitle')}</h3>
-          <p>{t('home.appText')}</p>
-          <div className="row">
-            <Button variant="light" icon="headphones" onClick={() => go('web-download')}>
-              {t('home.appCta')}
-            </Button>
-            <Button variant="ghost" className="on-dark" icon="right" onClick={() => go('app-nearby')}>
-              {t('home.openApp')}
-            </Button>
+        <div className="app-promo has-demo" id="app-promo">
+          <div className="app-promo-text">
+            <Icon name="headphones" size={28} />
+            <h3>{t('home.appTitle')}</h3>
+            <p>{t('home.appText')}</p>
+            <div className="row">
+              <Button variant="light" icon="headphones" onClick={() => go('web-download')}>
+                {t('home.appCta')}
+              </Button>
+              <Button variant="ghost" className="on-dark" icon="right" onClick={() => go('app-nearby')}>
+                {t('home.openApp')}
+              </Button>
+            </div>
           </div>
+          <AppDemo />
         </div>
       </section>
       <AppBanner />
     </>
+  );
+}
+
+/** App 操作示範（約 5 秒循環 GIF）。可暫停；系統設定「減少動態效果」時預設不播放（WCAG 2.2.2）。 */
+function AppDemo() {
+  const { t } = useI18n();
+  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  return (
+    <div className="app-demo">
+      <div className="app-demo-phone">
+        <img src={playing ? 'demo/app-demo.gif' : 'demo/app-demo-still.gif'} width={300} height={617} alt={t('home.demoAlt')} loading="lazy" />
+      </div>
+      <button type="button" className="app-demo-btn" onClick={() => setPlaying((v) => !v)}>
+        <Icon name={playing ? 'pause' : 'play'} size={16} /> {t(playing ? 'home.demoPause' : 'home.demoPlay')}
+      </button>
+    </div>
   );
 }
 
