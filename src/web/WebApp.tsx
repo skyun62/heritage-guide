@@ -888,6 +888,7 @@ function CreditsPage() {
                 <th scope="col">{t('credits.photo')}</th>
                 <th scope="col">{t('credits.author')}</th>
                 <th scope="col">{t('credits.license')}</th>
+                <th scope="col">{t('credits.changes')}</th>
               </tr>
             </thead>
             <tbody>
@@ -905,6 +906,7 @@ function CreditsPage() {
                       {cr.license}
                     </a>
                   </td>
+                  <td>{t(cr.id === 'hero' ? 'credits.chgHero' : 'credits.chgAll')}</td>
                 </tr>
               ))}
             </tbody>
