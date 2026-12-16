@@ -268,7 +268,7 @@ const zh = {
   'map.k.tab': "逐一移到標記、按 Enter 選取",
   'map.k.esc': "取消選取",
   'map.k.help': "開關這份說明",
-  'home.heroTitle': "從地圖出發 與百年文資展開一場步行對話",
+  'home.heroTitle': "與百年文資展開一場步行對話",
   'home.heroSub': "輸入古蹟、老街或地區名稱，或從下方選一種方式開始。",
   'home.sc.nearby': "附近文資",
   'home.sc.map': "進入圖台",
