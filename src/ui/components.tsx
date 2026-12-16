@@ -170,7 +170,7 @@ export function TranslationMeta({ m }: { m: Multilingual }) {
 }
 
 // ---------------- 第三層：即時介接資料 ----------------
-export function NoticeItem({ n }: { n: LiveNotice }) {
+export function NoticeItem({ n, hideMock }: { n: LiveNotice; hideMock?: boolean }) {
   const { lang, t } = useI18n();
   const [state, setState] = useState<{ text: string; translated: boolean; loading: boolean }>({ text: n.text, translated: false, loading: lang !== n.originalLang });
   const [showOrig, setShowOrig] = useState(false);
@@ -193,7 +193,7 @@ export function NoticeItem({ n }: { n: LiveNotice }) {
     <li className="notice">
       <div className="notice-head">
         <span className="notice-date">{date}</span>
-        <SourceTag source={n.source} />
+        <SourceTag source={n.source} hideMock={hideMock} />
         {needsTr && state.translated && <span className="tag tag-amber">{t('detail.autoTr')}</span>}
       </div>
       {state.loading ? (
@@ -251,14 +251,14 @@ export function LiveNotices({ heritageId }: { heritageId: string }) {
   );
 }
 
-/** 資料來源標籤：國家文化資產網／文化部連到官網，並標示模擬 */
-export function SourceTag({ source }: { source: DataSource }) {
+/** 資料來源標籤：國家文化資產網／文化部連到官網；hideMock 供首頁最新消息使用 */
+export function SourceTag({ source, hideMock }: { source: DataSource; hideMock?: boolean }) {
   const { t } = useI18n();
   const name = t(`src.${source}` as const);
   return (
     <span className="notice-src">
       {source === 'site' ? name : <a href={SOURCE_URLS[source]} target="_blank" rel="noopener noreferrer">{name}<span className="sr-only">（{t('news.more')}）</span></a>}
-      <span className="muted">（{t('mock')}）</span>
+      {!hideMock && <span className="muted">（{t('mock')}）</span>}
     </span>
   );
 }
@@ -270,7 +270,7 @@ export function NewsList({ limit = 4 }: { limit?: number }) {
     <div className="news">
       <ul className="notices news-list">
         {latestNews().slice(0, limit).map((n) => (
-          <NoticeItem key={n.id} n={n} />
+          <NoticeItem key={n.id} n={n} hideMock />
         ))}
       </ul>
       <p className="news-links">

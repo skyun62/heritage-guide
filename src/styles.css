@@ -650,6 +650,14 @@ kbd { font: 600 12px ui-monospace, monospace; background: var(--sand); border: 1
 h2.results:focus { outline: none; }
 h2.results:focus-visible { box-shadow: var(--focus); border-radius: 6px; }
 
-/* App 頂部掃描鈕 */
-.a-header a.icon-btn { text-decoration: none; }
-.a-header a.icon-btn[aria-current=page] { background: var(--forest-900); color: #fff; border-color: var(--forest-900); }
+/* App 頂部掃描鈕：與語言圖示同樣式（無框無底），保留 40px 點擊範圍 */
+.a-scan { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-right: -8px; flex: none; color: var(--forest-900); border-radius: var(--r-pill); }
+.a-scan[aria-current=page] { color: var(--amber-ink); }
+
+/* 頁尾無障礙標章（展示用） */
+.a11y-badge { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px 0 0; }
+.a11y-badge img { width: 146px; height: auto; background: #fff; padding: 6px; border-radius: 8px; }
+.a11y-badge figcaption { color: #e4e2de; font-size: 13px; }
+/* 浮動的下載橫幅出現時，頁尾預留空間，避免蓋住標章說明 */
+.web:has(.app-banner) .w-footer { padding-bottom: 120px; }
+.lang-label { display: inline-flex; align-items: center; }

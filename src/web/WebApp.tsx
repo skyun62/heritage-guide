@@ -121,7 +121,7 @@ function WebHeader({ page }: { page: string }) {
     <header className="w-header">
       <div className="w-header-in">
         <a href="#web-home" className="wordmark">
-          <span className="wordmark-en">VOYAGE CURATOR</span>
+          <span className="wordmark-en">heritage-guide</span>
           <span className="wordmark-zh">{t('brand')}</span>
         </a>
         <button type="button" className="icon-btn w-menu" aria-expanded={open} aria-controls="w-nav" aria-label="Menu" onClick={() => setOpen((v) => !v)}>
@@ -169,7 +169,7 @@ function WebFooter() {
     <footer className="w-footer">
       <div className="wrap w-footer-in">
         <div>
-          <p className="wordmark-en light">文化資產導覽</p>
+          <p className="wordmark-en light">heritage-guide</p>
           <p>{t('foot.copy')}</p>
         </div>
         <nav aria-label="Footer">
@@ -202,6 +202,10 @@ function WebFooter() {
         <p className="mock-line">
           <Icon name="info" size={14} /> {t('mockNote')}
         </p>
+        <figure className="a11y-badge">
+          <img src="badge/a11y-aa-demo.png" width={438} height={227} alt={t('foot.badgeAlt')} loading="lazy" />
+          <figcaption>{t('foot.badgeNote')}</figcaption>
+        </figure>
       </div>
     </footer>
   );
@@ -255,7 +259,6 @@ function Home() {
             <h2 id="news-title">{t('home.news')}</h2>
             <p className="muted">{t('home.newsText')}</p>
           </div>
-          <MockBadge />
         </div>
         <NewsList />
       </section>
@@ -380,7 +383,7 @@ function AppBanner() {
   return (
     <aside className="app-banner" aria-label={t('home.appCta')}>
       <span className="app-banner-icon" aria-hidden="true">
-        VC
+        HG
       </span>
       <p>{t('home.banner')}</p>
       <Button size="sm" variant="light" onClick={() => go('web-download')}>

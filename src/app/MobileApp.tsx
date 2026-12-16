@@ -262,12 +262,12 @@ function AppFrame({ page, param }: { page: string; param?: string }) {
           <IconButton icon="left" label={t('back')} onClick={() => (history.length > 1 ? history.back() : go(back!))} />
         ) : (
           <span className="a-brand">
-            <span className="wordmark-en">VC</span>
+            <span className="wordmark-en">HG</span>
           </span>
         )}
         <h1 className="a-title">{title || t('brand')}</h1>
-        <a href="#app-scan" className="icon-btn" aria-label={t('imp.title')} title={t('imp.title')} aria-current={page === 'scan' ? 'page' : undefined}>
-          <Icon name="scan" />
+        <a href="#app-scan" className="a-scan" aria-label={t('imp.title')} title={t('imp.title')} aria-current={page === 'scan' ? 'page' : undefined}>
+          <Icon name="scan" size={18} />
         </a>
         <LangSwitcher compact />
       </header>
@@ -295,7 +295,7 @@ function NotificationBanner() {
   return (
     <div className="push" role="alert">
       <div className="push-head">
-        <span className="push-app">VOYAGE CURATOR</span>
+        <span className="push-app">heritage-guide</span>
         <span className="muted small">now</span>
       </div>
       <p className="push-title">

@@ -105,8 +105,8 @@ export function GetAppPage({ code }: { code: string }) {
 
         <div className="getapp-phone" aria-hidden="true">
           <div className="mini-phone">
-            <span className="mini-brand">VC</span>
-            <strong>VOYAGE CURATOR</strong>
+            <span className="mini-brand">HG</span>
+            <strong>heritage-guide</strong>
             <span>{t('brand')}</span>
             <span className="mini-bar" />
             <span className="mini-bar short" />
