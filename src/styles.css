@@ -190,7 +190,7 @@ main:focus { outline: none; }
 .split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center; }
 @media (max-width: 800px) { .split { grid-template-columns: minmax(0, 1fr); } }
 .app-promo { background: var(--forest-900); color: #e4e2de; border-radius: var(--r-card); padding: 28px; display: grid; gap: 8px; justify-items: start; }
-.app-promo h3 { color: #fff; font-size: 22px; margin: 4px 0 0; }
+.app-promo h2 { color: #fff; font-size: 22px; margin: 4px 0 0; }
 .app-promo svg { color: var(--amber); }
 
 /* ---------- 卡片 ---------- */
@@ -663,7 +663,6 @@ h2.results:focus-visible { box-shadow: var(--focus); border-radius: 6px; }
 .lang-label { display: inline-flex; align-items: center; }
 
 /* ---------- 首頁 App 操作示範 ---------- */
-@media (min-width: 801px) { .split-app { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); } }
 .app-promo.has-demo { grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; }
 .app-promo-text { display: grid; gap: 8px; justify-items: start; }
 .app-demo { display: grid; justify-items: center; gap: 10px; }
@@ -671,4 +670,5 @@ h2.results:focus-visible { box-shadow: var(--focus); border-radius: 6px; }
 .app-demo-phone img { display: block; width: 100%; height: auto; }
 .app-demo-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .app-demo-btn:hover { background: rgba(255,255,255,.12); }
-@media (max-width: 560px), (min-width: 801px) and (max-width: 960px) { .app-promo.has-demo { grid-template-columns: minmax(0, 1fr); } .app-demo { justify-self: center; } }
+@media (max-width: 560px) { .app-promo.has-demo { grid-template-columns: minmax(0, 1fr); } .app-demo { justify-self: center; } }
+@media (min-width: 801px) { .app-promo.has-demo { grid-template-columns: minmax(0, 480px) auto; justify-content: space-evenly; padding: 40px; } .app-promo.has-demo h2 { font-size: 30px; } }

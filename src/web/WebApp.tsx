@@ -263,15 +263,11 @@ function Home() {
         <NewsList />
       </section>
 
-      <section className="wrap section split split-app" aria-labelledby="what-title">
-        <div>
-          <h2 id="what-title">{t('home.whatTitle')}</h2>
-          <p className="lead">{t('home.whatText')}</p>
-        </div>
+      <section className="wrap section" aria-labelledby="app-title">
         <div className="app-promo has-demo" id="app-promo">
           <div className="app-promo-text">
             <Icon name="headphones" size={28} />
-            <h3>{t('home.appTitle')}</h3>
+            <h2 id="app-title">{t('home.appTitle')}</h2>
             <p>{t('home.appText')}</p>
             <div className="row">
               <Button variant="light" icon="headphones" onClick={() => go('web-download')}>
